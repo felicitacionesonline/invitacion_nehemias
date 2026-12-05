@@ -19,14 +19,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const rsvpForm = document.getElementById("rsvpForm");
   const guestNameInput = document.getElementById("guestName");
-  const guestCountSelect = document.getElementById("guestCount");
+  const countPills = document.querySelectorAll(".count-pill");
   const rsvpSuccess = document.getElementById("rsvpSuccess");
   const rsvpThanksText = document.getElementById("rsvpThanksText");
+  const rsvpWhatsappLink = document.getElementById("rsvpWhatsappLink");
   const rsvpResetBtn = document.getElementById("rsvpResetBtn");
 
-  let isPlaying = false;
+  const WHATSAPP_NUMBER = "59171033933";
 
-  // ==================== CONFETI (ROJO, AZUL, DORADO) ====================
+  let isPlaying = false;
+  let selectedCount = "2";
+
+  // ==================== CONFETI (ROJO, AZUL, AMARILLO) ====================
   const canvas = document.getElementById("confettiCanvas");
   const ctx = canvas.getContext("2d");
   let particles = [];
@@ -39,19 +43,19 @@ document.addEventListener("DOMContentLoaded", () => {
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
-  function launchConfetti(count = 110) {
-    const colors = ["#dc2626", "#1d4ed8", "#2563eb", "#f5b82e", "#ffffff"];
+  function launchConfetti(count = 120) {
+    const colors = ["#e11d2e", "#1554d1", "#ffd43b", "#ffffff"];
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
-        y: -15 - Math.random() * 120,
-        w: 7 + Math.random() * 6,
-        h: 10 + Math.random() * 7,
+        y: -15 - Math.random() * 140,
+        w: 8 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
         color: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 4.5,
-        vy: 2.8 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 5,
+        vy: 3 + Math.random() * 4.5,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.16,
+        vRot: (Math.random() - 0.5) * 0.18,
         opacity: 1
       });
     }
@@ -68,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
       p.x += p.vx;
       p.y += p.vy;
       p.rot += p.vRot;
-      if (p.y > canvas.height * 0.78) {
+      if (p.y > canvas.height * 0.8) {
         p.opacity -= 0.02;
       }
 
@@ -98,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function playMusic() {
     try {
-      bgMusic.volume = 0.75;
+      bgMusic.volume = 0.78;
       await bgMusic.play();
       updateMusicUI(true);
     } catch {
@@ -122,15 +126,15 @@ document.addEventListener("DOMContentLoaded", () => {
     invitacion.setAttribute("aria-hidden", "false");
 
     playMusic();
-    launchConfetti(130);
+    launchConfetti(140);
 
     setTimeout(() => {
       portada.classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 620);
+    }, 450);
   });
 
-  replayConfettiBtn.addEventListener("click", () => launchConfetti(100));
+  replayConfettiBtn.addEventListener("click", () => launchConfetti(110));
 
   // ==================== CUENTA REGRESIVA ====================
   const now = new Date();
@@ -196,15 +200,33 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(url);
   });
 
-  // ==================== CONFIRMACIÓN DE ASISTENCIA ====================
-  const RSVP_STORAGE_KEY = "nehemias_rsvp_v1";
+  // ==================== SELECTOR DE PERSONAS Y CONFIRMACIÓN ====================
+  countPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      countPills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      selectedCount = pill.dataset.count;
+    });
+  });
+
+  const RSVP_STORAGE_KEY = "nehemias_rsvp_v2";
+
+  function buildWhatsappUrl(name, count) {
+    const label = count === "1" ? "persona" : "personas";
+    const text =
+      `¡Hola! Confirmo mi asistencia a la graduación de kínder de Nehemías Mamani Mendoza 🎓🎉\n` +
+      `👤 Nombre: ${name}\n` +
+      `👥 Cantidad: ${count} ${label}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  }
 
   function showRsvpSaved(name, count) {
     rsvpForm.classList.add("hidden");
     rsvpSuccess.hidden = false;
-    rsvpThanksText.textContent = `¡Gracias, ${name}! Confirmaste asistencia (${count} ${
+    rsvpWhatsappLink.href = buildWhatsappUrl(name, count);
+    rsvpThanksText.textContent = `¡Genial, ${name}! Confirmaste asistencia (${count} ${
       count === "1" ? "persona" : "personas"
-    }). ¡Te esperamos con mucha alegría! 🎉`;
+    }). Toca el botón rojo si no se abrió WhatsApp automáticamente:`;
   }
 
   const savedRsvp = localStorage.getItem(RSVP_STORAGE_KEY);
@@ -222,12 +244,14 @@ document.addEventListener("DOMContentLoaded", () => {
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = guestNameInput.value.trim();
-    const count = guestCountSelect.value;
     if (!name) return;
 
-    localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify({ name, count }));
-    showRsvpSaved(name, count);
-    launchConfetti(90);
+    localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify({ name, count: selectedCount }));
+    showRsvpSaved(name, selectedCount);
+    launchConfetti(100);
+
+    const waUrl = buildWhatsappUrl(name, selectedCount);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
   rsvpResetBtn.addEventListener("click", () => {
