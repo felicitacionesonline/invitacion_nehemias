@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graduación de Kínder | Nehemías Mamani Mendoza</title>
+  <meta name="description" content="¡Estás invitado a la graduación de kínder de Nehemías Mamani Mendoza! 5 de diciembre a las 8:00 p.m. en Barrio Mangal." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎓 ¡Me Gradúo de Kínder! - Nehemías Mamani Mendoza" />
+  <meta property="og:description" content="Te invito a celebrar mi graduación este 5 de diciembre a las 8:00 p.m. en Barrio Mangal. ¡Toca el enlace para ver tu invitación!" />
+  <meta property="og:image" content="nehemias.png" />
+  <meta property="og:locale" content="es_BO" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎓 Graduación de Kínder - Nehemías Mamani Mendoza" />
+  <meta name="twitter:description" content="5 de diciembre • 8:00 p.m. • Domicilio Particular, Barrio Mangal." />
+  <meta name="twitter:image" content="nehemias.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Audio de fondo -->
+  <audio id="bgMusic" src="musica.mpeg" loop preload="auto"></audio>
+
+  <!-- Canvas para confeti -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== PORTADA ==================== -->
+  <section id="portada" class="portada" aria-label="Portada de invitación">
+    <div class="portada-bg-shapes" aria-hidden="true">
+      <span class="shape shape-1"></span>
+      <span class="shape shape-2"></span>
+      <span class="shape shape-3"></span>
+      <span class="shape shape-4"></span>
+    </div>
+
+    <div class="portada-card">
+      <div class="portada-ribbon">Promoción Kínder</div>
+
+      <div class="portada-cap" aria-hidden="true">
+        <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 8L8 32L60 56L112 32L60 8Z" fill="#1E40AF" stroke="#F5B82E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M28 42V64C28 71 42 78 60 78C78 78 92 71 92 64V42L60 56L28 42Z" fill="#DC2626" stroke="#F5B82E" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M100 37V66" stroke="#F5B82E" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="100" cy="69" r="5" fill="#F5B82E"/>
+          <path d="M96 73L100 84L104 73H96Z" fill="#F5B82E"/>
+        </svg>
+      </div>
+
+      <p class="portada-kicker">¡Estás Cordialmente Invitado!</p>
+      <h1 class="portada-title">Mi Graduación</h1>
+      <p class="portada-name">Nehemías Mamani Mendoza</p>
+
+      <div class="portada-photo-mini">
+        <img src="nehemias.png" alt="Nehemías Mamani Mendoza con birrete de graduación" />
+      </div>
+
+      <div class="portada-meta">
+        <span>📅 5 de Diciembre</span>
+        <span>•</span>
+        <span>🕗 8:00 p.m.</span>
+      </div>
+
+      <button id="openInviteBtn" class="btn-open" type="button">
+        <span class="btn-open-icon">✉️</span>
+        <span>Abrir Invitación</span>
+      </button>
+      <p class="portada-hint">Toca para abrir y escuchar la música 🎵</p>
+    </div>
+  </section>
+
+  <!-- ==================== INVITACIÓN PRINCIPAL ==================== -->
+  <main id="invitacion" class="invitacion hidden" aria-hidden="true">
+    <!-- Botón flotante de música -->
+    <button id="musicToggle" class="music-fab" type="button" aria-label="Pausar o reproducir música" title="Música">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span id="musicLabel" class="music-label">Música</span>
+    </button>
+
+    <!-- Hero / Encabezado con foto -->
+    <header class="hero-section">
+      <div class="bunting" aria-hidden="true">
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+      </div>
+
+      <div class="container hero-content">
+        <span class="badge-level">🎓 Nivel Inicial • Kínder</span>
+        <h2 class="script-subtitle">¡Lo Logré!</h2>
+        <h1 class="hero-heading">Mi Graduación</h1>
+
+        <div class="photo-frame-wrapper">
+          <div class="photo-glow" aria-hidden="true"></div>
+          <div class="photo-arch">
+            <img src="nehemias.png" alt="Nehemías Mamani Mendoza" />
+          </div>
+          <div class="photo-banner">Promoción Kínder</div>
+        </div>
+
+        <h2 class="graduate-name">Nehemías Mamani Mendoza</h2>
+
+        <p class="invite-quote">
+          “Hoy cierro con una gran sonrisa mi primera etapa escolar. Con mucho cariño,
+          te invito a celebrar conmigo este logro tan especial.”
+        </p>
+      </div>
+    </header>
+
+    <!-- Cuenta regresiva -->
+    <section class="section countdown-section" aria-label="Cuenta regresiva">
+      <div class="container">
+        <h3 class="section-title">Falta muy poco para celebrar</h3>
+        <div id="countdown" class="countdown-grid">
+          <div class="time-box red-box">
+            <span id="days" class="time-val">00</span>
+            <span class="time-lbl">Días</span>
+          </div>
+          <div class="time-box blue-box">
+            <span id="hours" class="time-val">00</span>
+            <span class="time-lbl">Horas</span>
+          </div>
+          <div class="time-box red-box">
+            <span id="minutes" class="time-val">00</span>
+            <span class="time-lbl">Min</span>
+          </div>
+          <div class="time-box blue-box">
+            <span id="seconds" class="time-val">00</span>
+            <span class="time-lbl">Seg</span>
+          </div>
+        </div>
+        <p id="countdownMessage" class="countdown-status" hidden></p>
+      </div>
+    </section>
+
+    <!-- Detalles: Fecha, Hora y Lugar -->
+    <section class="section details-section" aria-label="Detalles del evento">
+      <div class="container">
+        <h3 class="section-title">¿Cuándo y Dónde?</h3>
+
+        <div class="details-grid">
+          <article class="detail-card card-blue">
+            <div class="detail-icon" aria-hidden="true">📅</div>
+            <h4>Fecha</h4>
+            <p class="detail-main">Sábado, 5 de Diciembre</p>
+            <p class="detail-sub">¡Una noche para recordar!</p>
+          </article>
+
+          <article class="detail-card card-red">
+            <div class="detail-icon" aria-hidden="true">🕗</div>
+            <h4>Hora</h4>
+            <p class="detail-main">8:00 p.m.</p>
+            <p class="detail-sub">20:00 horas</p>
+          </article>
+
+          <article class="detail-card card-blue detail-wide">
+            <div class="detail-icon" aria-hidden="true">📍</div>
+            <h4>Lugar</h4>
+            <p class="detail-main">Domicilio Particular</p>
+            <p class="detail-sub">Barrio Mangal</p>
+
+            <div class="detail-actions">
+              <a
+                href="https://maps.app.goo.gl/sXZGh1HJCrZwvrRh7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-map"
+              >
+                <span>🗺️</span>
+                <span>Ver Ubicación en Google Maps</span>
+              </a>
+
+              <button id="addCalendarBtn" type="button" class="btn-secondary">
+                <span>📆</span>
+                <span>Guardar en Calendario</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmación de asistencia -->
+    <section class="section rsvp-section" aria-label="Confirmar asistencia">
+      <div class="container">
+        <div class="rsvp-card">
+          <div class="rsvp-header">
+            <span class="rsvp-emoji" aria-hidden="true">🎉</span>
+            <h3>Confirma tu Asistencia</h3>
+            <p>Tu presencia hará que este día sea aún más feliz para Nehemías.</p>
+          </div>
+
+          <form id="rsvpForm" class="rsvp-form">
+            <div class="input-group">
+              <label for="guestName">Tu nombre o familia</label>
+              <input
+                id="guestName"
+                type="text"
+                placeholder="Ej. Familia Pérez"
+                required
+                maxlength="60"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="guestCount">Cantidad de personas</label>
+              <select id="guestCount">
+                <option value="1">1 persona</option>
+                <option value="2" selected>2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5+">5 o más personas</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary btn-rsvp">
+              <span>🎓</span>
+              <span>¡Sí, asistiré!</span>
+            </button>
+          </form>
+
+          <div id="rsvpSuccess" class="rsvp-success" hidden>
+            <p class="rsvp-thanks" id="rsvpThanksText"></p>
+            <button id="rsvpResetBtn" type="button" class="btn-link">Cambiar confirmación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-message">¡Te esperamos con mucha alegría!</p>
+        <p class="footer-name">Nehemías Mamani Mendoza • Graduación de Kínder</p>
+        <button id="replayConfettiBtn" type="button" class="btn-confetti">
+          🎊 Lanzar confeti
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
